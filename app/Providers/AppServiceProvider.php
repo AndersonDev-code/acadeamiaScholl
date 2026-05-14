@@ -20,5 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        view()->share('niveaux', \App\Models\Niveau::with('specialite')->get());
+        view()->share('specialites', \App\Models\Specialite::all());
     }
 }

@@ -1,0 +1,141 @@
+:root {
+  scroll-behavior: smooth;
+  --bg-light: #f4f7f6;
+  --primary-green: #115c34;
+}
+
+/* body {
+  font-family: "Open Sans", sans-serif;
+  background: #f6f9ff;
+  color: #444444;
+} */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden; 
+}
+
+.btn-success:hover {
+    transform: scale(1.02);
+    background-color: #0D5B35 !important;
+}
+
+/* Style des inputs comme sur Figma */
+.custom-input {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+}
+
+.custom-input .input-group-text {
+    font-size: 1.2rem;
+}
+
+/* Pour les coins très arrondis de la carte blanche */
+.rounded-5 {
+    border-radius: 2.5rem !important;
+}
+/* .............pour les interfaces de creation de compte.............. */ 
+
+
+        body { background-color: #e9ecef; }
+
+        /* Style de la modale pour correspondre à l'image */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            border-bottom: none;
+            justify-content: center;
+            position: relative;
+            padding-top: 25px;
+        }
+
+        .modal-title {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .btn-close-custom {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+        }
+
+        .section-title {
+            color: var(--primary-green);
+            font-size: 0.8rem;
+            font-weight: 800;
+            border-left: 4px solid var(--primary-green);
+            padding-left: 10px;
+            margin: 20px 0 15px 0;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .input-group-text {
+            background-color: white;
+            color: var(--primary-green);
+            border-right: none;
+        }
+
+        .form-control, .form-select {
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        /* Genre / Sexe */
+        .gender-box {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .gender-active {
+            background-color: #e9f5ee;
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        /* Boutons */
+        .btn-annuler {
+            border: 1px solid #ccc;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 40px;
+        }
+
+        .btn-enregistre {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 8px;
+            padding: 8px 40px;
+            border: none;
+        }
+
+        /* Simulation du background pour l'exemple */
+        .bg-page-content {
+            padding: 50px;
+            filter: blur(2px); /* Optionnel : floute le fond quand la modal est là */
+        }
