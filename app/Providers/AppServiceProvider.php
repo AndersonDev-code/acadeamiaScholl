@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+    Gate::before(function (User $user, string $ability) {
+        return $user->peutFaire($ability) ? true : null;
+    });
         //
         view()->share('niveaux', \App\Models\Niveau::with('specialite')->get());
         view()->share('specialites', \App\Models\Specialite::all());

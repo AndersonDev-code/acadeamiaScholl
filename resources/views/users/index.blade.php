@@ -98,7 +98,8 @@
                                                 {{ $user->id }},
                                                 '{{ addslashes($user->name) }}',
                                                 '{{ $user->email }}',
-                                                [{{ $user->permissions->pluck('id')->join(',') }}]
+                                                [{{ $user->permissions->pluck('id')->join(',') }}],
+                                                 '{{ route('users.permissions', $user->id) }}'
                                             )">
                                         ✏️ Modifier
                                     </button>
@@ -201,20 +202,20 @@
 
 @push('scripts')
 <script>
-function loadPermissions(userId, name, email, permIds) {
-    // Mettre à jour l'en-tête du panneau
+function loadPermissions(userId, name, email, permIds, routeUrl) {
+    // 1. Mettre à jour l'en-tête du panneau latéral (Figma)
     document.getElementById('perm-name').textContent  = name;
     document.getElementById('perm-email').textContent = email;
 
-    // Mettre à jour l'action du formulaire
-    document.getElementById('perm-form').action = `/users/${userId}/permissions`;
+    // 2. Assigner l'URL exacte reçue de Laravel à l'action du formulaire
+    document.getElementById('perm-form').action = routeUrl;
 
-    // Cocher les permissions de cet utilisateur
+    // 3. Cocher les cases des permissions possédées par l'utilisateur
     document.querySelectorAll('.perm-check').forEach(cb => {
         cb.checked = permIds.includes(parseInt(cb.value));
     });
 
-    // Scroll vers le panneau sur mobile
+    // 4. Scroll fluide vers le panneau sur les écrans mobiles
     document.querySelector('[style*="width:290px"]').scrollIntoView({ behavior: 'smooth' });
 }
 

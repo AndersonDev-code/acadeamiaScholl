@@ -105,7 +105,7 @@ class NoteController extends Controller
             );
         }
 
-        return redirect()->route('notes.index')
+        return redirect()->route('matieres.index')
             ->with('success', "Notes de « {$matiere->nom} » enregistrées avec succès.");
     }
 

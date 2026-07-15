@@ -61,8 +61,8 @@ class DashboardController extends Controller
 
 
         $listCycles = \App\Models\Filiere::whereNotNull('cycle')
-    ->distinct()
-    ->pluck('cycle');
+        ->distinct()
+        ->pluck('cycle');
         // Filières : si un cycle est choisi, on pourrait filtrer (optionnel selon ta structure)
         $filieres = Filiere::orderBy('nom')->get();
 

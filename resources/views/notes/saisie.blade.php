@@ -95,7 +95,7 @@
 </div>
 
         </div>
-        <div class="table-responsive">
+        <div class="table-responsive" style="border-left-width: 0px;border-left-style: solid;padding-left: 220px;padding-right: 17px;">
             <table class="table mb-0">
                 <thead>
                     <tr>
@@ -212,8 +212,8 @@
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-white py-2 text-end no-print">
-            <a href="{{ route('notes.index') }}" class="btn btn-sm btn-outline-secondary me-2">Annuler</a>
+        <div class="card-footer bg-white py-2 text-end no-print" style="border-left-width: 0px;border-left-style: solid;padding-left: 220px;padding-right: 17px;">
+            <a href="{{ route('matieres.index') }}" class="btn btn-sm btn-outline-secondary me-2">Annuler</a>
             <button type="submit" class="btn btn-sm"
                     style="background:#1a5c38;color:#fff;font-weight:600;">
                 <i class="bi bi-save me-1"></i>Enregistrer toutes les notes

@@ -28,72 +28,54 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/notes/{matiere}/pv', [NoteController::class, 'genererPV'])->name('notes.pv');
 
-    // ── Bulletins — tous les rôles ─────────────────────────────────
-    Route::get('/bulletins/{etudiant}', [BulletinController::class, 'show'])
-         ->name('bulletins.show');
+    // ── Bulletins ─────────────────────────────────────────────────
+    Route::get('/bulletins/{etudiant}', [BulletinController::class, 'show'])->name('bulletins.show');
 
-    // ── API JSON pour les filtres dynamiques topbar ────────────────
-    // Routes pour l'AJAX
-Route::get('/api/etablissements/{id}/cycles', function($id) {
-    return App\Models\Cycle::where('etablissement_id', $id)->get();
-});
-Route::get('/api/cycles/{id}/filieres', function($id) {
-    return App\Models\Filiere::where('cycle_id', $id)->get();
-});
-Route::get('/api/filieres/{id}/specialites', function($id) {
-    return App\Models\Specialite::where('filiere_id', $id)->get();
-});
-Route::get('/api/specialites/{id}/niveaux',function($id){
-    return App\Models\Niveau::where('specialite_id', $id)->get();
-});
+    // ── API JSON pour les filtres dynamiques topbar (AJAX) ────────
+    Route::get('/api/etablissements/{id}/cycles', function($id) { return App\Models\Cycle::where('etablissement_id', $id)->get(); });
+    Route::get('/api/cycles/{id}/filieres', function($id) { return App\Models\Filiere::where('cycle_id', $id)->get(); });
+    Route::get('/api/filieres/{id}/specialites', function($id) { return App\Models\Specialite::where('filiere_id', $id)->get(); });
+    Route::get('/api/specialites/{id}/niveaux', function($id){ return App\Models\Niveau::where('specialite_id', $id)->get(); });
+
     // ══════════════════════════════════════════════════════════════
-    // SUPER ADMIN + ADMIN uniquement
+    // STRUCTURE ACADÉMIQUE & UTILISATEURS (Protégés par Permissions)
     // ══════════════════════════════════════════════════════════════
-    Route::middleware(['role:super_admin,admin'])->group(function () {
+    
+    // Structure académique
+    Route::resource('etablissements', EtablissementController::class)->middleware('permission:voir_etablissements');
+    Route::resource('cycles',         CycleController::class)->middleware('permission:voir_cycles');
+    Route::resource('filieres',       FiliereController::class)->middleware('permission:voir_filieres');
+    Route::resource('specialites',    SpecialiteController::class)->middleware('permission:voir_specialites');
+    Route::resource('niveaux',        NiveauController::class)->middleware('permission:voir_niveaux');
 
-        // Structure académique
-        Route::resource('etablissements', EtablissementController::class);
-        Route::resource('cycles',         CycleController::class);
-        Route::resource('filieres',       FiliereController::class);
-        Route::resource('specialites',    SpecialiteController::class);
-        Route::resource('niveaux',        NiveauController::class);
+    // Étudiants
+   // La liste et la vue d'un étudiant demandent juste le droit de voir
+    Route::get('/etudiants', [EtudiantController::class, 'index'])->name('etudiants.index')->middleware('permission:voir_etudiants');
+    Route::get('/etudiants/{etudiant}', [EtudiantController::class, 'show'])->name('etudiants.show')->middleware('permission:voir_etudiants');
 
-        // Étudiants
-        Route::resource('etudiants', EtudiantController::class);
+    // La création, modification et suppression demandent leurs propres droits
+    Route::get('/etudiants/create', [EtudiantController::class, 'create'])->name('etudiants.create')->middleware('permission:creer_etudiants');
+    Route::post('/etudiants', [EtudiantController::class, 'store'])->name('etudiants.store')->middleware('permission:creer_etudiants');
+    Route::get('/etudiants/{etudiant}/edit', [EtudiantController::class, 'edit'])->name('etudiants.edit')->middleware('permission:modifier_etudiants');
+    Route::put('/etudiants/{etudiant}', [EtudiantController::class, 'update'])->name('etudiants.update')->middleware('permission:modifier_etudiants');
+    Route::delete('/etudiants/{etudiant}', [EtudiantController::class, 'destroy'])->name('etudiants.destroy')->middleware('permission:supprimer_etudiants');
 
-        // Utilisateurs + Permissions
+
+    // Utilisateurs + Gestion des Droits (Souvent réservé exclusivement aux Admins)
+    Route::middleware(['permission:gerer_utilisateurs'])->group(function() {
         Route::resource('users', UserController::class)->except(['show']);
-        Route::post('/users/{user}/permissions',
-            [UserController::class, 'updatePermissions']
-        )->name('users.permissions');
-        Route::patch('/users/{user}/toggle-actif',
-            [UserController::class, 'toggleActif']
-        )->name('users.toggle-actif');
+        Route::post('/users/{user}/permissions', [UserController::class, 'updatePermissions'])->name('users.permissions');
+        Route::patch('/users/{user}/toggle-actif', [UserController::class, 'toggleActif'])->name('users.toggle-actif');
     });
 
     // ══════════════════════════════════════════════════════════════
-    // MATIÈRES — Admin voit tout, Enseignant voit les siennes
+    // MATIÈRES & NOTES
     // ══════════════════════════════════════════════════════════════
-    Route::middleware(['role:super_admin,admin,enseignant'])->group(function () {
+    Route::resource('matieres', MatiereController::class)->middleware('permission:voir_matieres');
 
-        Route::resource('matieres', MatiereController::class);
-
-        // ── NOTES ─────────────────────────────────────────────────
-        // Liste des matières pour saisie
-        Route::get('/notes', [NoteController::class, 'index'])
-             ->name('notes.index');
-
-        // Saisie des notes — vérification permission pour enseignant
-        Route::get('/notes/saisie/{matiere}',
-            [NoteController::class, 'saisie']
-        )->name('notes.saisie');
-
-        Route::post('/notes/saisie/{matiere}',
-            [NoteController::class, 'storeMasse']
-        )->name('notes.storeMasse');
-
-        Route::delete('/notes/{note}',
-            [NoteController::class, 'destroy']
-        )->name('notes.destroy');
-    });
+    // ── NOTES ─────────────────────────────────────────────────
+    Route::get('/notes', [NoteController::class, 'index'])->name('notes.index')->middleware('permission:voir_notes');
+    Route::get('/notes/saisie/{matiere}', [NoteController::class, 'saisie'])->name('notes.saisie')->middleware('permission:saisir_notes');
+    Route::post('/notes/saisie/{matiere}', [NoteController::class, 'storeMasse'])->name('notes.storeMasse')->middleware('permission:saisir_notes');
+    Route::delete('/notes/{note}', [NoteController::class, 'destroy'])->name('notes.destroy')->middleware('permission:supprimer_notes');
 });

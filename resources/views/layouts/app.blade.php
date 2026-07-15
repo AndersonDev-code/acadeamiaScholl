@@ -404,72 +404,6 @@
 </div> -->
 
 {{-- ══ SIDEBAR ══════════════════════════════════════════════════ --}}
-<!-- <nav id="sidebar">
-    <a href="{{ route('dashboard') }}"
-       class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-        <div class="nav-icon"><i class="bi bi-people-fill"></i></div><span style="font-size: 18px;">Etudiants</span>
-    </a>
-    <a href="{{ route('etudiants.index') }}"
-       class="nav-item {{ request()->routeIs('etudiants.index') ? 'active' : '' }}">
-        <div class="nav-icon">🎓</div><span>Etudiants</span>
-    </a> 
-    <a href="#" class="nav-item" data-bs-toggle="modal" data-bs-target="#createEtudiantModal">
-        <div class="nav-icon">➕</div><span style="font-size: 18px;">Créer Etudiants</span>
-    </a>
-    <a href="{{ route('matieres.index') }}"
-       class="nav-item {{ request()->routeIs('matieres.*') ? 'active' : '' }}">
-        <div class="nav-icon"><i class="bi bi-journal-text"></i></div><span style="font-size: 18px;">Liste des Matiere</span>
-    </a>
-    <a href="{{ route('filieres.index') }}"
-       class="nav-item {{ request()->routeIs('filieres.*') ? 'active' : '' }}">
-        <div class="nav-icon">📁</div><span style="font-size: 18px;">Liste des Filieres</span>
-    </a>
-    <a href="{{ route('specialites.index') }}"
-       class="nav-item {{ request()->routeIs('specialites.*') ? 'active' : '' }}">
-        <div class="nav-icon">🏷️</div><span style="font-size: 18px;">Liste des Specialite</span>
-    </a>
-
-    @if(auth()->user()->isAdmin())
-    <a href="{{ route('notes.index') }}"
-       class="nav-item {{ request()->routeIs('notes.*') ? 'active' : '' }}">
-        <div class="nav-icon">✏️</div><span>Notes</span>
-    </a>
-    <a href="{{ route('etablissements.index') }}"
-       class="nav-item {{ request()->routeIs('etablissements.*') ? 'active' : '' }}">
-        <div class="nav-icon">🏛️</div><span>Etablissements</span>
-    </a> 
-    <a href="{{ route('cycles.index') }}"
-       class="nav-item {{ request()->routeIs('cycles.*') ? 'active' : '' }}">
-        <div class="nav-icon">🔄</div><span>Cycles</span>
-    </a>
-    <a href="{{ route('niveaux.index') }}"
-       class="nav-item {{ request()->routeIs('niveaux.*') ? 'active' : '' }}">
-        <div class="nav-icon">📊</div><span>Niveaux</span>
-    </a> 
-    <a href="{{ route('users.index') }}"
-       class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <div class="nav-icon">👥</div><span>Utilisateurs</span>
-    </a>
-    @endif
-
-    @if(auth()->user()->isEnseignant())
-    <a href="{{ route('notes.index') }}"
-       class="nav-item {{ request()->routeIs('notes.*') ? 'active' : '' }}">
-        <div class="nav-icon">✏️</div><span>Mes Notes</span>
-    </a>
-    @endif
-
-    @if(auth()->user()->isEtudiant())
-    @php $monEtudiant = auth()->user()->etudiant; @endphp
-    @if($monEtudiant)
-    <a href="{{ route('bulletins.show', $monEtudiant) }}"
-       class="nav-item {{ request()->routeIs('bulletins.*') ? 'active' : '' }}">
-        <div class="nav-icon">📄</div><span>Mon Bulletin</span>
-    </a>
-    @endif
-    @endif
-</nav> -->
-
 
 <nav id="sidebar">
     <a href="{{ route('dashboard') }}"
@@ -478,39 +412,36 @@
         <span>Etudiants</span>
     </a>
 
+    @if(auth()->user()->peutFaire('create_etudiants'))
     <a href="#" class="nav-item" data-bs-toggle="modal" data-bs-target="#createEtudiantModal">
         <div class="nav-icon"><i class="bi bi-person-video3"></i></div>
         <span>Créer Etudiants</span>
     </a>
+    @endif
 
+    @if(auth()->user()->peutFaire('voir_matieres'))
     <a href="{{ route('matieres.index') }}"
        class="nav-item {{ request()->routeIs('matieres.*') ? 'active' : '' }}">
         <div class="nav-icon"><i class="bi bi-journal-text"></i></div>
         <span>Liste des Matiere</span>
     </a>
+    @endif
 
+    @if(auth()->user()->peutFaire('voir_filieres'))
     <a href="{{ route('filieres.index') }}"
        class="nav-item {{ request()->routeIs('filieres.*') ? 'active' : '' }}">
         <div class="nav-icon"><i class="bi bi-journal-text"></i></div>
         <span>Liste des Filieres</span>
     </a>
+    @endif
 
+    @if(auth()->user()->peutFaire('voir_specialites'))
     <a href="{{ route('specialites.index') }}"
        class="nav-item {{ request()->routeIs('specialites.*') ? 'active' : '' }}">
         <div class="nav-icon"><i class="bi bi-journal-text"></i></div>
         <span>Liste des Specialites</span>
     </a>
-
-    <!-- <a href="{{ route('notes.index') }}"
-       class="nav-item {{ request()->routeIs('notes.*') ? 'active' : '' }}">
-        <div class="nav-icon"><i class="bi bi-journal-text"></i></div>
-        <span>Liste des notes</span>
-    </a> -->
-
-    <!-- <a href="{{ route('users.index') }}"
-       class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-        <div class="nav-icon">👥</div><span>Utilisateurs</span>
-    </a> -->
+    @endif
   
 </nav>
 
