@@ -17,6 +17,7 @@ AcadeamiaScholl is a web-based academic management application developed with La
 - JavaScript
 - Bootstrap
 - MySQL
+- PDF Generation: barryvdh/laravel-dompdf
 
 ## Installation and Setup
 
@@ -136,8 +137,15 @@ If new database migrations have been added, run:
 php artisan migrate
 ```
 
+```markdown
+## Security Notice
+
+The database seeders contain demonstration accounts and default passwords.
+
+These credentials are intended for local testing only. Never use them in a production environment. Change all default passwords before deploying the application.
+
 ## Author
 
-**Penda Anderson**
+Penda Anderson
 
 GitHub: [AndersonDev-code](https://github.com/AndersonDev-code/)
